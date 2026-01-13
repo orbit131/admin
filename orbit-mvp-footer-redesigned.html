@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit Global Properties - Everything around home and life</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; }
+        .page { display: none; min-height: 100vh; }
+        .page.active { display: block; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+        .modal.active { display: flex; }
+    </style>
+
+<style>
+/* MVP CLEANUP */
+section {
+  margin-top: 80px;
+  margin-bottom: 80px;
+}
+h1, h2 {
+  letter-spacing: -0.3px;
+}
+h2 {
+  margin-bottom: 16px;
+}
+p {
+  line-height: 1.7;
+}
+button {
+  transition: all 0.2s ease;
+}
+button:hover {
+  opacity: 0.9;
+}
+</style>
+
+</head>
+<body class="bg-gray-50">
+<!-- PHASE 1: Clear CTAs -->
+<hr style='margin:60px 0;border-color:#e5e7eb;'>
+<div class="orbit-ctas" style="padding:24px;text-align:center;background:#f8fafc;">
+  <button onclick="document.getElementById('consultation-form')?.scrollIntoView({behavior:'smooth'})"
+          style="margin:8px;padding:14px 22px;background:#2563eb;color:#fff;border-radius:8px;font-weight:600;">
+    Book Free Consultation
+  </button>
+  <button onclick="alert('Site visit scheduled (demo)')"
+          style="margin:8px;padding:14px 22px;background:#16a34a;color:#fff;border-radius:8px;font-weight:600;">
+    Schedule Site Visit
+  </button>
+  <button onclick="window.open('dummy-property-report.pdf','_blank')"
+          style="margin:8px;padding:14px 22px;background:#0f172a;color:#fff;border-radius:8px;font-weight:600;">
+    Download Property Report
+  </button>
+</div>
+
+    <!-- Header -->
+    <header class="bg-white border-b sticky top-0 z-50 shadow-sm">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2">
+            <div class="container mx-auto px-4 flex justify-between items-center text-sm">
+                <span>📞 +91 9590007244</span>
+                <div class="flex gap-3">
+                    <a href="https://www.facebook.com/orbitrealityin" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://www.x.com/orbit_reality" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/orbit.reality" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://in.linkedin.com/in/Orbitirfan" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@Orbit_Reality" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 flex justify-between items-center h-16">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="app.navigateTo('home')">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                <div>
+                    <h1 class="font-bold">Orbit Global Properties</h1>
+                    <p class="text-xs text-gray-500">Everything around home and life</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex gap-4 text-sm items-center">
+                <button onclick="app.navigateTo('home')" class="hover:text-blue-600 transition">Home</button>
+                <button onclick="app.navigateTo('new-releases')" class="hover:text-blue-600 transition">New Releases</button>
+                <button onclick="app.navigateTo('search-properties')" class="hover:text-blue-600 transition">Search Properties
+<li><a href="#blog-page" onclick="showPage('blog-page')">Blog & News</a></li></button>
+                <button onclick="app.navigateTo('events')" class="hover:text-blue-600 transition">Events</button>
+                <button onclick="app.navigateTo('investor-relations')" class="hover:text-blue-600 transition">Investor Relations</button>
+                <button onclick="app.navigateTo('under-construction')" class="hover:text-blue-600 transition">Under Construction</button>
+                <button onclick="app.navigateTo('upcoming-projects')" class="hover:text-blue-600 transition">Upcoming Projects</button>
+                <button onclick="app.navigateTo('why-orbit')" class="hover:text-blue-600 transition">Why Orbit</button>
+                <button onclick="app.navigateTo('contact')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Contact</button>
+            </nav>
+            <button class="md:hidden" onclick="app.toggleMenu()">
+                <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20 text-center">
+            <div class="container mx-auto px-4">
+                <h1 class="text-5xl font-bold mb-4">Your Gateway to Global Real Estate</h1>
+                <p class="text-xl mb-6">One-to-one discussions for genuine investors</p>
+                <button onclick="app.navigateTo('contact')" class="px-8 py-3 bg-white text-blue-600 rounded-lg font-semibold">Schedule Consultation</button>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Services</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Real Estate Sales</h3>
+                    <p class="text-gray-600 mb-4">Buy properties across multiple countries with expert guidance</p>
+                    <button onclick="app.openServiceModal('sale')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Learn More</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Resale Properties</h3>
+                    <p class="text-gray-600 mb-4">Verified secondary market properties with complete documentation</p>
+                    <button onclick="app.openServiceModal('resale')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Learn More</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Rental Services</h3>
+                    <p class="text-gray-600 mb-4">Find your perfect rental home with flexible lease options</p>
+                    <button onclick="app.openServiceModal('rent')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Learn More</button>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Investment Destinations</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6 cursor-pointer hover:shadow-2xl transition text-center" onclick="app.selectCountry('dubai', '🇦🇪', 'Dubai', 'Golden Visa available')">
+                    <div class="text-5xl mb-2">🇦🇪</div>
+                    <h3 class="font-bold mb-1">Dubai</h3>
+                    <p class="text-sm text-gray-600">Golden Visa available</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 cursor-pointer hover:shadow-2xl transition text-center" onclick="app.selectCountry('india', '🇮🇳', 'India', 'High ROI market')">
+                    <div class="text-5xl mb-2">🇮🇳</div>
+                    <h3 class="font-bold mb-1">India</h3>
+                    <p class="text-sm text-gray-600">High ROI market</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 cursor-pointer hover:shadow-2xl transition text-center" onclick="app.selectCountry('uae', '🇦🇪', 'UAE', 'Tax-free living')">
+                    <div class="text-5xl mb-2">🇦🇪</div>
+                    <h3 class="font-bold mb-1">UAE</h3>
+                    <p class="text-sm text-gray-600">Tax-free living</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 cursor-pointer hover:shadow-2xl transition text-center" onclick="app.selectCountry('saudi', '🇸🇦', 'Saudi Arabia', 'Vision 2030')">
+                    <div class="text-5xl mb-2">🇸🇦</div>
+                    <h3 class="font-bold mb-1">Saudi Arabia</h3>
+                    <p class="text-sm text-gray-600">Vision 2030</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 cursor-pointer hover:shadow-2xl transition text-center" onclick="app.selectCountry('qatar', '🇶🇦', 'Qatar', 'Residency programs')">
+                    <div class="text-5xl mb-2">🇶🇦</div>
+                    <h3 class="font-bold mb-1">Qatar</h3>
+                    <p class="text-sm text-gray-600">Residency programs</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 cursor-pointer hover:shadow-2xl transition text-center" onclick="app.selectCountry('kuwait', '🇰🇼', 'Kuwait', 'Business hub')">
+                    <div class="text-5xl mb-2">🇰🇼</div>
+                    <h3 class="font-bold mb-1">Kuwait</h3>
+                    <p class="text-sm text-gray-600">Business hub</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 cursor-pointer hover:shadow-2xl transition text-center" onclick="app.selectCountry('bahrain', '🇧🇭', 'Bahrain', 'Banking center')">
+                    <div class="text-5xl mb-2">🇧🇭</div>
+                    <h3 class="font-bold mb-1">Bahrain</h3>
+                    <p class="text-sm text-gray-600">Banking center</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 cursor-pointer hover:shadow-2xl transition text-center" onclick="app.selectCountry('others', '🌍', 'Others', 'More countries')">
+                    <div class="text-5xl mb-2">🌍</div>
+                    <h3 class="font-bold mb-1">Others</h3>
+                    <p class="text-sm text-gray-600">More countries</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Recently Added</h2>
+            <div class="grid md:grid-cols-5 gap-6">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.viewRecentProperty(1)">
+                    <div class="h-40 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center text-5xl relative">
+                        🏢
+                        <span class="absolute top-2 right-2 text-2xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('dubai', '🇦🇪', 'Dubai', 'Golden Visa available')">🇦🇪</span>
+                    </div>
+                    <div class="p-3">
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">NEW</span>
+                        <h3 class="font-bold mt-2 text-sm">Luxury Villa</h3>
+                        <p class="text-xs text-gray-600">Dubai Marina</p>
+                        <p class="text-lg font-bold text-blue-600 mt-1">AED 3.2M</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.viewRecentProperty(2)">
+                    <div class="h-40 bg-gradient-to-br from-green-100 to-blue-100 flex items-center justify-center text-5xl relative">
+                        🏢
+                        <span class="absolute top-2 right-2 text-2xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('india', '🇮🇳', 'India', 'High ROI market')">🇮🇳</span>
+                    </div>
+                    <div class="p-3">
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">NEW</span>
+                        <h3 class="font-bold mt-2 text-sm">Modern Apartment</h3>
+                        <p class="text-xs text-gray-600">Mumbai</p>
+                        <p class="text-lg font-bold text-blue-600 mt-1">₹1.5 Cr</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.viewRecentProperty(3)">
+                    <div class="h-40 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center text-5xl relative">
+                        🏢
+                        <span class="absolute top-2 right-2 text-2xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('saudi', '🇸🇦', 'Saudi Arabia', 'Vision 2030')">🇸🇦</span>
+                    </div>
+                    <div class="p-3">
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">NEW</span>
+                        <h3 class="font-bold mt-2 text-sm">Executive Suite</h3>
+                        <p class="text-xs text-gray-600">Riyadh</p>
+                        <p class="text-lg font-bold text-blue-600 mt-1">SAR 2.8M</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.viewRecentProperty(4)">
+                    <div class="h-40 bg-gradient-to-br from-yellow-100 to-orange-100 flex items-center justify-center text-5xl relative">
+                        🏢
+                        <span class="absolute top-2 right-2 text-2xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('qatar', '🇶🇦', 'Qatar', 'Residency programs')">🇶🇦</span>
+                    </div>
+                    <div class="p-3">
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">NEW</span>
+                        <h3 class="font-bold mt-2 text-sm">Penthouse</h3>
+                        <p class="text-xs text-gray-600">Doha</p>
+                        <p class="text-lg font-bold text-blue-600 mt-1">QAR 4.5M</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.viewRecentProperty(5)">
+                    <div class="h-40 bg-gradient-to-br from-red-100 to-pink-100 flex items-center justify-center text-5xl relative">
+                        🏢
+                        <span class="absolute top-2 right-2 text-2xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('kuwait', '🇰🇼', 'Kuwait', 'Business hub')">🇰🇼</span>
+                    </div>
+                    <div class="p-3">
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">NEW</span>
+                        <h3 class="font-bold mt-2 text-sm">Townhouse</h3>
+                        <p class="text-xs text-gray-600">Kuwait City</p>
+                        <p class="text-lg font-bold text-blue-600 mt-1">KWD 180K</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Country Page -->
+    <div id="country-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <div id="country-flag" class="text-7xl mb-4"></div>
+            <h1 id="country-name" class="text-4xl font-bold"></h1>
+        </div>
+        <div id="visa-info" class="container mx-auto px-4 py-12">
+            <h2 class="text-2xl font-bold mb-6">Investment Information</h2>
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <svg class="w-10 h-10 text-blue-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <h3 class="font-bold mb-2">Golden Visa</h3>
+                    <p class="text-sm text-gray-600">Eligibility: AED 2M investment</p>
+                    <p class="text-sm text-gray-600">Investment: AED 2M property</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <svg class="w-10 h-10 text-green-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <h3 class="font-bold mb-2">Benefits</h3>
+                    <p class="text-sm text-gray-600">10-year visa, family sponsorship</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <svg class="w-10 h-10 text-purple-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <h3 class="font-bold mb-2">Taxation</h3>
+                    <p class="text-sm text-gray-600">Zero income tax</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <svg class="w-10 h-10 text-orange-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <h3 class="font-bold mb-2">Business</h3>
+                    <p class="text-sm text-gray-600">Real Estate, Tourism, Tech</p>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 pb-12">
+            <div class="flex gap-4 mb-6">
+                <button onclick="app.setPropertyTab('all')" class="px-6 py-2 rounded-lg bg-blue-600 text-white" id="tab-all">All</button>
+                <button onclick="app.setPropertyTab('sale')" class="px-6 py-2 rounded-lg bg-white" id="tab-sale">For Sale</button>
+                <button onclick="app.setPropertyTab('resale')" class="px-6 py-2 rounded-lg bg-white" id="tab-resale">Resale</button>
+                <button onclick="app.setPropertyTab('rent')" class="px-6 py-2 rounded-lg bg-white" id="tab-rent">Rent</button>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6" id="properties-grid">
+                <!-- Properties will be dynamically loaded -->
+            </div>
+            <button onclick="app.navigateTo('home')" class="mt-6 px-6 py-2 bg-gray-600 text-white rounded-lg">← Back</button>
+        </div>
+    </div>
+
+    <!-- Why Orbit Page -->
+    <div id="why-orbit-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <h1 class="text-4xl font-bold">Why Choose Orbit Realty</h1>
+            <p class="text-xl mt-2">Your Trusted Global Real Estate Partner</p>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Excellence in Real Estate Services</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto">With years of experience and a commitment to excellence, Orbit Realty has become a trusted name in global property markets. We combine local expertise with international standards to deliver exceptional results.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-2xl transition">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Global Reach</h3>
+                        <p class="text-gray-600">Access to premium properties across 7+ countries including Dubai, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, and India.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-2xl transition">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Trusted Expertise</h3>
+                        <p class="text-gray-600">Certified professionals with proven track record in international property transactions and investment advisory.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-2xl transition">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Transparent Pricing</h3>
+                        <p class="text-gray-600">No hidden fees or surprise charges. Clear, upfront pricing with detailed breakdowns for all services.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-2xl transition">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Personalized Service</h3>
+                        <p class="text-gray-600">One-to-one consultations with dedicated property advisors understanding your unique needs and goals.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-2xl transition">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Legal Compliance</h3>
+                        <p class="text-gray-600">Complete legal support ensuring all transactions comply with local and international property laws.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-2xl transition">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Fast Processing</h3>
+                        <p class="text-gray-600">Efficient processes and strong networks enable quick property transactions and documentation.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8 mb-12">
+                    <h2 class="text-2xl font-bold mb-6 text-center">Additional Services</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">✓</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Visa & Residency Assistance</h4>
+                                <p class="text-sm text-gray-600">Complete support for Golden Visa applications and residency programs</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">✓</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Property Management</h4>
+                                <p class="text-sm text-gray-600">End-to-end property management for investors and landlords</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">✓</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Investment Advisory</h4>
+                                <p class="text-sm text-gray-600">Expert guidance on property investment strategies and portfolio building</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">✓</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">After-Sales Support</h4>
+                                <p class="text-sm text-gray-600">Continuous support even after property purchase or rental</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold mb-4">Ready to Experience the Difference?</h3>
+                    <p class="text-gray-600 mb-6">Join hundreds of satisfied clients who trust Orbit Realty for their property needs</p>
+                    <button onclick="app.navigateTo('contact')" class="px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">Get Started Today</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <h1 class="text-4xl font-bold">Contact Us</h1>
+            <p class="text-xl mt-2">We're Here to Help</p>
+        </div>
+        <div class="container mx-auto px-4 py-12 max-w-2xl">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">I am a *</label>
+                        <select id="contact-user-type" class="w-full px-4 py-3 border rounded-lg" required>
+                            <option value="">Select your category</option>
+                            <option value="property-owner">Property Owner</option>
+                            <option value="property-buyer">Property Buyer</option>
+                            <option value="developer">Developer</option>
+                            <option value="investor">Investor</option>
+                            <option value="tenant">Tenant</option>
+                            <option value="landlord">Landlord</option>
+                            <option value="seller">Seller</option>
+                        </select>
+                    </div>
+                    <input type="text" placeholder="Full Name *" class="w-full px-4 py-3 border rounded-lg" required>
+                    <input type="email" placeholder="Email Address *" class="w-full px-4 py-3 border rounded-lg" required>
+                    <input type="tel" placeholder="Phone Number *" class="w-full px-4 py-3 border rounded-lg" required>
+                    <select class="w-full px-4 py-3 border rounded-lg">
+                        <option value="">Interested Country (Optional)</option>
+                        <option value="dubai">Dubai</option>
+                        <option value="india">India</option>
+                        <option value="uae">UAE</option>
+                        <option value="saudi">Saudi Arabia</option>
+                        <option value="qatar">Qatar</option>
+                        <option value="kuwait">Kuwait</option>
+                        <option value="bahrain">Bahrain</option>
+                    </select>
+                    <textarea rows="4" placeholder="Your Message *" class="w-full px-4 py-3 border rounded-lg" required></textarea>
+                    <button class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">Send Message</button>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 text-center">* Required fields</p>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <h3 class="font-bold text-lg mb-4">Other Ways to Reach Us</h3>
+                <div class="space-y-3">
+                    <p class="text-gray-600">📞 Phone: +91 9590007244</p>
+                    <p class="text-gray-600">📧 Email: info@orbitrealty.com</p>
+                    <p class="text-gray-600">🕐 Hours: Mon-Sat, 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Releases Page -->
+    <div id="new-releases-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <h1 class="text-4xl font-bold">New Releases</h1>
+            <p class="text-xl mt-2">Latest Properties on the Market</p>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.openNewReleaseModal(1)">
+                    <div class="h-48 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center text-6xl relative">
+                        🏢
+                        <span class="absolute top-3 right-3 text-3xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('dubai', '🇦🇪', 'Dubai', 'Golden Visa available')">🇦🇪</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">NEW</span>
+                        <h3 class="font-bold mt-2 mb-2">Luxury Penthouse</h3>
+                        <p class="text-sm text-gray-600 mb-2">📍 Downtown Dubai</p>
+                        <p class="text-2xl font-bold text-blue-600 mb-3">AED 5.5M</p>
+                        <div class="flex gap-3 text-sm text-gray-600">
+                            <span>🛏️ 3</span>
+                            <span>🚿 4</span>
+                            <span>📏 2800 sqft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.openNewReleaseModal(2)">
+                    <div class="h-48 bg-gradient-to-br from-green-100 to-blue-100 flex items-center justify-center text-6xl relative">
+                        🏢
+                        <span class="absolute top-3 right-3 text-3xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('india', '🇮🇳', 'India', 'High ROI market')">🇮🇳</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">NEW</span>
+                        <h3 class="font-bold mt-2 mb-2">Smart Home Villa</h3>
+                        <p class="text-sm text-gray-600 mb-2">📍 Bangalore</p>
+                        <p class="text-2xl font-bold text-blue-600 mb-3">₹2.8 Cr</p>
+                        <div class="flex gap-3 text-sm text-gray-600">
+                            <span>🛏️ 4</span>
+                            <span>🚿 5</span>
+                            <span>📏 3500 sqft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Properties
+<li><a href="#blog-page" onclick="showPage('blog-page')">Blog & News</a></li> Page -->
+    <div id="search-properties-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <h1 class="text-4xl font-bold">Search Properties
+<li><a href="#blog-page" onclick="showPage('blog-page')">Blog & News</a></li></h1>
+            <p class="text-xl mt-2">Find Your Dream Property</p>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-6xl mx-auto mb-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-lg font-bold mb-4">Search Filters</h3>
+                    
+                    <!-- Basic Filters -->
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <select id="search-country" class="px-4 py-3 border rounded-lg">
+                            <option value="">Select Country</option>
+                            <option value="dubai">Dubai</option>
+                            <option value="india">India</option>
+                            <option value="uae">UAE</option>
+                            <option value="saudi">Saudi Arabia</option>
+                            <option value="qatar">Qatar</option>
+                            <option value="kuwait">Kuwait</option>
+                            <option value="bahrain">Bahrain</option>
+                        </select>
+                        <select id="search-type" class="px-4 py-3 border rounded-lg">
+                            <option value="">Property Type</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="villa">Villa</option>
+                            <option value="townhouse">Townhouse</option>
+                            <option value="penthouse">Penthouse</option>
+                            <option value="studio">Studio</option>
+                        </select>
+                        <select id="search-category" class="px-4 py-3 border rounded-lg">
+                            <option value="">Category</option>
+                            <option value="sale">For Sale</option>
+                            <option value="resale">Resale</option>
+                            <option value="rent">For Rent</option>
+                        </select>
+                        <input type="text" id="search-location" placeholder="Location/Area" class="px-4 py-3 border rounded-lg">
+                    </div>
+                    
+                    <!-- Advanced Filters Toggle -->
+                    <button onclick="app.toggleAdvancedFilters()" class="text-blue-600 font-semibold mb-4 hover:text-blue-700">
+                        <span id="advanced-toggle-text">+ Show Advanced Filters</span>
+                    </button>
+                    
+                    <!-- Advanced Filters (Hidden by default) -->
+                    <div id="advanced-filters" class="hidden space-y-6 pt-4 border-t">
+                        <!-- Price Range Slider -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Price Range</label>
+                            <div class="px-2">
+                                <input type="range" id="price-min" min="0" max="10000000" value="0" step="100000" 
+                                       class="w-full mb-2" oninput="app.updatePriceDisplay()">
+                                <input type="range" id="price-max" min="0" max="10000000" value="10000000" step="100000" 
+                                       class="w-full" oninput="app.updatePriceDisplay()">
+                                <div class="flex justify-between text-sm text-gray-600 mt-2">
+                                    <span>Min: <span id="price-min-display" class="font-semibold">$0</span></span>
+                                    <span>Max: <span id="price-max-display" class="font-semibold">$10M+</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Square Footage Range -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Square Footage</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="number" id="sqft-min" placeholder="Min sqft" class="px-4 py-2 border rounded-lg">
+                                <input type="number" id="sqft-max" placeholder="Max sqft" class="px-4 py-2 border rounded-lg">
+                            </div>
+                        </div>
+                        
+                        <!-- Bedrooms -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Bedrooms</label>
+                            <select id="search-bedrooms" class="w-full px-4 py-3 border rounded-lg">
+                                <option value="">Any</option>
+                                <option value="1">1 Bedroom</option>
+                                <option value="2">2 Bedrooms</option>
+                                <option value="3">3 Bedrooms</option>
+                                <option value="4">4 Bedrooms</option>
+                                <option value="5">5+ Bedrooms</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Amenities Checklist -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">Amenities</label>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-pool" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">🏊 Swimming Pool</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-gym" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">💪 Gym</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-parking" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">🅿️ Parking</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-security" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">🔒 24/7 Security</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-garden" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">🌳 Garden</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-balcony" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">🏠 Balcony</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-elevator" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">🛗 Elevator</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-ac" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">❄️ Air Conditioning</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="amenity-playground" class="w-4 h-4 text-blue-600 rounded">
+                                    <span class="text-sm">🎮 Playground</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Distance from Landmarks -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Distance from Key Locations</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <select id="distance-school" class="px-4 py-2 border rounded-lg text-sm">
+                                    <option value="">Schools (Any distance)</option>
+                                    <option value="1">Within 1 km</option>
+                                    <option value="3">Within 3 km</option>
+                                    <option value="5">Within 5 km</option>
+                                    <option value="10">Within 10 km</option>
+                                </select>
+                                <select id="distance-hospital" class="px-4 py-2 border rounded-lg text-sm">
+                                    <option value="">Hospitals (Any distance)</option>
+                                    <option value="1">Within 1 km</option>
+                                    <option value="3">Within 3 km</option>
+                                    <option value="5">Within 5 km</option>
+                                    <option value="10">Within 10 km</option>
+                                </select>
+                                <select id="distance-mall" class="px-4 py-2 border rounded-lg text-sm">
+                                    <option value="">Shopping Malls (Any distance)</option>
+                                    <option value="1">Within 1 km</option>
+                                    <option value="3">Within 3 km</option>
+                                    <option value="5">Within 5 km</option>
+                                    <option value="10">Within 10 km</option>
+                                </select>
+                                <select id="distance-metro" class="px-4 py-2 border rounded-lg text-sm">
+                                    <option value="">Metro/Transport (Any distance)</option>
+                                    <option value="0.5">Within 500m</option>
+                                    <option value="1">Within 1 km</option>
+                                    <option value="3">Within 3 km</option>
+                                    <option value="5">Within 5 km</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Property Age Filter -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Property Age</label>
+                            <select id="property-age" class="w-full px-4 py-3 border rounded-lg">
+                                <option value="">Any Age</option>
+                                <option value="new">New Construction (0-1 years)</option>
+                                <option value="recent">Recent (1-5 years)</option>
+                                <option value="established">Established (5-10 years)</option>
+                                <option value="old">Older (10+ years)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Furnishing Status -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Furnishing Status</label>
+                            <div class="flex gap-3">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="furnishing" value="" class="w-4 h-4 text-blue-600" checked>
+                                    <span class="text-sm">Any</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="furnishing" value="furnished" class="w-4 h-4 text-blue-600">
+                                    <span class="text-sm">Furnished</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="furnishing" value="semi-furnished" class="w-4 h-4 text-blue-600">
+                                    <span class="text-sm">Semi-Furnished</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="furnishing" value="unfurnished" class="w-4 h-4 text-blue-600">
+                                    <span class="text-sm">Unfurnished</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Clear Filters Button -->
+                        <button onclick="app.clearFilters()" class="text-red-600 hover:text-red-700 font-semibold text-sm">
+                            Clear All Filters
+                        </button>
+                    </div>
+                    
+                    <button onclick="app.searchProperties()" class="w-full px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 mt-4">
+                        🔍 Search Properties
+<li><a href="#blog-page" onclick="showPage('blog-page')">Blog & News</a></li>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="search-results" class="max-w-5xl mx-auto">
+                <div class="text-center py-12">
+                    <svg class="w-24 h-24 mx-auto mb-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <h3 class="text-2xl font-bold mb-2">Start Your Search</h3>
+                    <p class="text-gray-600">Use the filters above to find your perfect property</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Page -->
+    <div id="events-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <h1 class="text-4xl font-bold">Events</h1>
+            <p class="text-xl mt-2">Property Exhibitions & Webinars</p>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+                    <div class="flex gap-4">
+                        <div class="bg-blue-600 text-white rounded-lg p-4 text-center w-24 flex-shrink-0">
+                            <div class="text-3xl font-bold">25</div>
+                            <div class="text-sm">DEC</div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold mb-2">Upcoming Property Expo</h3>
+                            <p class="text-gray-600 mb-2">Join us for exclusive property showcases</p>
+                            <p class="text-sm text-gray-500">📍 Virtual Event • 🕐 10:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center py-8">
+                    <p class="text-gray-600">More events will be announced soon</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investor Relations Page -->
+    <div id="investor-relations-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <h1 class="text-4xl font-bold">Investor Relations</h1>
+            <p class="text-xl mt-2">Investment Opportunities & Information</p>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                    <h2 class="text-3xl font-bold mb-4">Why Invest in Global Real Estate?</h2>
+                    <p class="text-gray-600 mb-6">Real estate investment offers stable returns, portfolio diversification, and long-term wealth creation. With our global reach and local expertise, we help investors maximize their returns while minimizing risks.</p>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-blue-600 mb-2">12-15%</div>
+                            <p class="text-gray-600">Average Annual ROI</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-green-600 mb-2">7+</div>
+                            <p class="text-gray-600">Countries Covered</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-purple-600 mb-2">500+</div>
+                            <p class="text-gray-600">Successful Investments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-6">Investment Services</h2>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <svg class="w-12 h-12 text-blue-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        <h3 class="text-xl font-bold mb-2">Investment Portfolio Management</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive property portfolio management with regular performance reports and strategic recommendations.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ Portfolio diversification strategies</li>
+                            <li>✓ Quarterly performance reports</li>
+                            <li>✓ Market trend analysis</li>
+                            <li>✓ Risk assessment & mitigation</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <svg class="w-12 h-12 text-green-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <h3 class="text-xl font-bold mb-2">ROI Analysis & Projections</h3>
+                        <p class="text-gray-600 mb-4">Detailed financial analysis and ROI projections for informed investment decisions.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ Rental yield calculations</li>
+                            <li>✓ Capital appreciation forecasts</li>
+                            <li>✓ Cash flow analysis</li>
+                            <li>✓ Tax optimization strategies</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <svg class="w-12 h-12 text-purple-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <h3 class="text-xl font-bold mb-2">Global Market Insights</h3>
+                        <p class="text-gray-600 mb-4">Access to exclusive market intelligence and investment opportunities across 7+ countries.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ Emerging market opportunities</li>
+                            <li>✓ Regulatory updates & compliance</li>
+                            <li>✓ Currency & economic trends</li>
+                            <li>✓ Investment timing strategies</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <svg class="w-12 h-12 text-orange-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        <h3 class="text-xl font-bold mb-2">Dedicated Investment Advisory</h3>
+                        <p class="text-gray-600 mb-4">Personalized guidance from experienced investment advisors for your wealth goals.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ One-on-one consultation</li>
+                            <li>✓ Customized investment plans</li>
+                            <li>✓ Due diligence support</li>
+                            <li>✓ Exit strategy planning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8 text-center">
+                    <h3 class="text-2xl font-bold mb-4">Ready to Start Your Investment Journey?</h3>
+                    <p class="text-gray-600 mb-6">Schedule a consultation with our investment advisors to explore opportunities</p>
+                    <button onclick="app.navigateTo('contact')" class="px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">Request Investment Information</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Under Construction Page -->
+    <div id="under-construction-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <h1 class="text-4xl font-bold">Under Construction</h1>
+            <p class="text-xl mt-2">Properties Currently Being Built</p>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.openUnderConstructionModal(1)">
+                    <div class="h-48 bg-gradient-to-br from-orange-100 to-yellow-100 flex items-center justify-center text-6xl relative">
+                        🏗️
+                        <span class="absolute top-3 right-3 text-3xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('saudi', '🇸🇦', 'Saudi Arabia', 'Vision 2030')">🇸🇦</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded">IN PROGRESS</span>
+                        <h3 class="font-bold mt-2 mb-2">Vision Tower</h3>
+                        <p class="text-sm text-gray-600 mb-2">📍 Riyadh</p>
+                        <p class="text-2xl font-bold text-blue-600 mb-3">SAR 3.2M</p>
+                        <p class="text-sm text-gray-600 mb-2">Completion: Q4 2025</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 45%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500">45% Complete</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.openUnderConstructionModal(2)">
+                    <div class="h-48 bg-gradient-to-br from-orange-100 to-red-100 flex items-center justify-center text-6xl relative">
+                        🏗️
+                        <span class="absolute top-3 right-3 text-3xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('dubai', '🇦🇪', 'Dubai', 'Golden Visa available')">🇦🇪</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded">IN PROGRESS</span>
+                        <h3 class="font-bold mt-2 mb-2">Marina Heights</h3>
+                        <p class="text-sm text-gray-600 mb-2">📍 Dubai Marina</p>
+                        <p class="text-2xl font-bold text-blue-600 mb-3">AED 4.8M</p>
+                        <p class="text-sm text-gray-600 mb-2">Completion: Q2 2026</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 60%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500">60% Complete</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Projects Page -->
+    <div id="upcoming-projects-page" class="page">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 text-center">
+            <h1 class="text-4xl font-bold">Upcoming Projects</h1>
+            <p class="text-xl mt-2">Future Developments & Launch Plans</p>
+        </div>
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition">
+                    <div class="h-48 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center text-6xl">🚀</div>
+                    <div class="p-4">
+                        <span class="bg-purple-500 text-white text-xs px-2 py-1 rounded">COMING SOON</span>
+                        <h3 class="font-bold mt-2 mb-2">Future Launch</h3>
+                        <p class="text-sm text-gray-600 mb-2">Expected Launch: Q2 2025</p>
+                        <button onclick="app.showConsultationForm()" class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Register Interest</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Modal -->
+    <div id="property-modal" class="modal">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold">Luxury Villa</h2>
+                        <p class="text-sm text-gray-500 mt-1">👁️ <span id="view-counter">0</span> people viewed this property</p>
+                    </div>
+                    <button onclick="app.closePropertyModal()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="bg-blue-100 rounded-lg h-48 mb-4 flex items-center justify-center text-6xl">🏢</div>
+                
+                <!-- Urgency Tags -->
+                <div class="flex gap-2 mb-4">
+                    <span class="bg-red-500 text-white text-xs px-3 py-1 rounded-full">🔥 Only 2 units left</span>
+                    <span class="bg-orange-500 text-white text-xs px-3 py-1 rounded-full">⏰ Price reduced</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <div>
+                        <p class="text-sm text-gray-600">Description</p>
+                        <p class="font-semibold">Stunning waterfront villa with premium finishes</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">Location</p>
+                        <p class="font-semibold">Palm Jumeirah</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">Price</p>
+                        <p class="text-2xl font-bold text-blue-600">AED 3.2M</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">Size</p>
+                        <p class="font-semibold">4 Beds • 5 Baths • 3200 sqft</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">Amenities</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="bg-green-100 px-3 py-1 rounded-full text-sm">Pool</span>
+                            <span class="bg-green-100 px-3 py-1 rounded-full text-sm">Gym</span>
+                            <span class="bg-green-100 px-3 py-1 rounded-full text-sm">Beach Access</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Trust Badges -->
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <p class="text-sm text-gray-600 mb-2">Trust & Safety</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">✓ Verified Property</span>
+                            <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">✓ Licensed Agent</span>
+                            <span class="bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full">✓ Legal Clearance</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <p class="text-sm text-gray-600">Special Offers</p>
+                        <p class="font-semibold text-green-600">10% discount</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">Our Service</p>
+                        <p class="font-semibold">Visa assistance</p>
+                    </div>
+                    
+                    <!-- Share Buttons -->
+                    <div>
+                        <p class="text-sm text-gray-600 mb-2">Share this property</p>
+                        <div class="flex gap-2">
+                            <button onclick="app.shareProperty('whatsapp')" class="px-4 py-2 bg-green-500 text-white rounded-lg text-sm hover:bg-green-600">
+                                <svg class="w-4 h-4 inline" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                WhatsApp
+                            </button>
+                            <button onclick="app.shareProperty('facebook')" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">
+                                <svg class="w-4 h-4 inline" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                Facebook
+                            </button>
+                            <button onclick="app.shareProperty('twitter')" class="px-4 py-2 bg-blue-400 text-white rounded-lg text-sm hover:bg-blue-500">
+                                <svg class="w-4 h-4 inline" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                Twitter
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button onclick="app.navigateTo('contact'); app.closePropertyModal();" class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold mt-4">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Details Modal -->
+    <div id="service-modal" class="modal">
+        <div class="bg-white rounded-xl max-w-3xl w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 id="service-title" class="text-3xl font-bold"></h2>
+                    <button onclick="app.closeServiceModal()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                
+                <div id="service-content" class="space-y-6">
+                    <!-- Content will be dynamically inserted -->
+                </div>
+
+                <button onclick="app.showConsultationForm()" class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold mt-6 hover:bg-blue-700">Schedule Consultation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Consultation Form Modal -->
+    <div id="consultation-modal" class="modal">
+        <div class="bg-white rounded-xl max-w-xl w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-2xl font-bold">Schedule Consultation</h2>
+                    <button onclick="app.closeConsultationForm()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full px-4 py-3 border rounded-lg">
+                    <input type="email" placeholder="Email" class="w-full px-4 py-3 border rounded-lg">
+                    <input type="tel" placeholder="Phone" class="w-full px-4 py-3 border rounded-lg">
+                    <select class="w-full px-4 py-3 border rounded-lg">
+                        <option>Select Service</option>
+                        <option>Real Estate Sales</option>
+                        <option>Resale Properties</option>
+                        <option>Rental Services</option>
+                    </select>
+                    <input type="date" placeholder="Preferred Date" class="w-full px-4 py-3 border rounded-lg">
+                    <textarea rows="3" placeholder="Additional Notes" class="w-full px-4 py-3 border rounded-lg"></textarea>
+                    <button class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">Submit Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919590007244" target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 z-50 flex items-center justify-center group transition-all">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span class="absolute right-full mr-3 bg-gray-900 text-white text-sm px-3 py-2 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+            Chat with us on WhatsApp
+        </span>
+    </a>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-8 text-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-blue-600 mx-auto mb-4"></div>
+            <p class="text-lg font-semibold">Loading properties...</p>
+        </div>
+    </div>
+
+    <script>
+        const serviceDetails = {
+            sale: {
+                name: 'Real Estate Sales',
+                description: 'Our comprehensive real estate sales service connects you with premium properties across multiple countries. We specialize in helping investors and homebuyers navigate international property markets with confidence and ease.',
+                model: {
+                    description: 'Commission-based service with transparent pricing. We represent both buyers and sellers, ensuring fair transactions and complete legal compliance across all jurisdictions.',
+                    steps: [
+                        { name: 'Consultation', desc: 'Initial meeting to understand your needs, budget, and investment goals' },
+                        { name: 'Selection', desc: 'Curated property listings based on your criteria and preferences' },
+                        { name: 'Site Visits', desc: 'Organized property tours with detailed insights and comparisons' },
+                        { name: 'Documentation', desc: 'Complete paperwork verification and legal due diligence' },
+                        { name: 'Transaction', desc: 'Secure payment processing and contract execution' },
+                        { name: 'Handover', desc: 'Property inspection and key transfer ceremony' },
+                        { name: 'After-Sales', desc: 'Ongoing support for property management and related services' }
+                    ]
+                },
+                timeline: [
+                    { step: 'Initial Consultation', duration: '1-2 days', desc: 'Understand your requirements and budget' },
+                    { step: 'Property Search', duration: '1-2 weeks', desc: 'Curated property listings matching your criteria' },
+                    { step: 'Site Visits', duration: '3-7 days', desc: 'Guided tours of shortlisted properties' },
+                    { step: 'Negotiation', duration: '3-5 days', desc: 'Price negotiation and offer management' },
+                    { step: 'Documentation', duration: '2-4 weeks', desc: 'Legal paperwork and due diligence' },
+                    { step: 'Closing', duration: '1-2 weeks', desc: 'Final transfer and handover' }
+                ],
+                charges: [
+                    { item: 'Consultation Fee', price: 'Free' },
+                    { item: 'Service Commission', price: '2-3% of property value' },
+                    { item: 'Documentation Support', price: 'Included' },
+                    { item: 'Legal Assistance', price: 'As per actuals' },
+                    { item: 'Visa Processing', price: 'Additional charges apply' }
+                ]
+            },
+            resale: {
+                name: 'Resale Properties',
+                description: 'Access verified secondary market properties with complete documentation and transparent history. Our resale service ensures you get the best deals on pre-owned properties with thorough inspection and legal verification.',
+                model: {
+                    description: 'End-to-end service covering property verification, valuation, negotiation, and transfer. We provide detailed property reports and facilitate smooth transactions between buyers and sellers.',
+                    steps: [
+                        { name: 'Consultation', desc: 'Understanding your requirements and budget for resale properties' },
+                        { name: 'Property Evaluation', desc: 'Comprehensive inspection and market value assessment' },
+                        { name: 'Documentation Review', desc: 'Thorough verification of all property documents and history' },
+                        { name: 'Negotiation', desc: 'Price negotiation leveraging market insights and property condition' },
+                        { name: 'Legal Processing', desc: 'Complete legal clearance and ownership transfer procedures' },
+                        { name: 'Registration', desc: 'Property registration and title transfer completion' },
+                        { name: 'Support Services', desc: 'Renovation guidance and property management assistance' }
+                    ]
+                },
+                timeline: [
+                    { step: 'Property Evaluation', duration: '2-3 days', desc: 'Complete inspection and valuation' },
+                    { step: 'Documentation Review', duration: '3-5 days', desc: 'Verify all legal documents' },
+                    { step: 'Market Analysis', duration: '1-2 days', desc: 'Compare with current market rates' },
+                    { step: 'Negotiation', duration: '2-4 days', desc: 'Best price negotiation' },
+                    { step: 'Transfer Process', duration: '2-3 weeks', desc: 'Complete ownership transfer' }
+                ],
+                charges: [
+                    { item: 'Property Inspection', price: 'Free' },
+                    { item: 'Valuation Report', price: '₹5,000 - ₹10,000' },
+                    { item: 'Service Commission', price: '1.5-2% of property value' },
+                    { item: 'Legal Verification', price: '₹15,000 - ₹25,000' },
+                    { item: 'Registration Support', price: 'Included' }
+                ]
+            },
+            rent: {
+                name: 'Rental Services',
+                description: 'Find your perfect rental home with our comprehensive rental services. We offer flexible lease options, verified properties, and complete tenant support from search to move-in and beyond.',
+                model: {
+                    description: 'Hassle-free rental service with property matching, lease agreement preparation, and ongoing tenant support. We handle everything from initial search to lease renewal.',
+                    steps: [
+                        { name: 'Consultation', desc: 'Detailed discussion about your rental preferences and budget' },
+                        { name: 'Property Search', desc: 'Curated listings matching your location and amenity requirements' },
+                        { name: 'Property Viewings', desc: 'Organized visits to shortlisted rental properties' },
+                        { name: 'Agreement Preparation', desc: 'Lease documentation and terms negotiation' },
+                        { name: 'Verification', desc: 'Tenant background and police verification process' },
+                        { name: 'Move-in', desc: 'Property handover with complete inventory check' },
+                        { name: 'Ongoing Support', desc: 'Maintenance coordination and lease renewal assistance' }
+                    ]
+                },
+                timeline: [
+                    { step: 'Requirement Analysis', duration: '1 day', desc: 'Understand your rental needs' },
+                    { step: 'Property Matching', duration: '2-5 days', desc: 'Curated rental listings' },
+                    { step: 'Property Visits', duration: '1-3 days', desc: 'Visit shortlisted properties' },
+                    { step: 'Agreement Preparation', duration: '2-3 days', desc: 'Lease documentation' },
+                    { step: 'Move-in', duration: '1-2 days', desc: 'Final inspection and handover' }
+                ],
+                charges: [
+                    { item: 'Property Search', price: 'Free' },
+                    { item: 'Service Fee', price: 'One month rent' },
+                    { item: 'Agreement Drafting', price: 'Included' },
+                    { item: 'Police Verification', price: '₹500 - ₹1,000' },
+                    { item: 'Move-in Support', price: 'Included' }
+                ]
+            }
+        };
+
+        const app = {
+            currentPage: 'home',
+            selectedCountry: null,
+            currentPropertyTab: 'all',
+            allProperties: {
+                dubai: {
+                    all: [
+                        { id: 1, name: 'Luxury Villa', category: 'sale', location: 'Palm Jumeirah', price: 'AED 3.2M', beds: 4, baths: 5, sqft: '3200', flag: '🇦🇪' },
+                        { id: 2, name: 'Marina Apartment', category: 'rent', location: 'Dubai Marina', price: 'AED 120K/year', beds: 2, baths: 2, sqft: '1200', flag: '🇦🇪' },
+                        { id: 3, name: 'Downtown Penthouse', category: 'resale', location: 'Downtown Dubai', price: 'AED 5.5M', beds: 3, baths: 4, sqft: '2800', flag: '🇦🇪' }
+                    ]
+                },
+                india: {
+                    all: [
+                        { id: 4, name: 'Modern Apartment', category: 'sale', location: 'Mumbai', price: '₹1.5 Cr', beds: 3, baths: 3, sqft: '1800', flag: '🇮🇳' },
+                        { id: 5, name: 'Smart Villa', category: 'sale', location: 'Bangalore', price: '₹2.8 Cr', beds: 4, baths: 5, sqft: '3500', flag: '🇮🇳' }
+                    ]
+                },
+                saudi: {
+                    all: [
+                        { id: 6, name: 'Executive Suite', category: 'sale', location: 'Riyadh', price: 'SAR 2.8M', beds: 2, baths: 3, sqft: '2000', flag: '🇸🇦' }
+                    ]
+                }
+            },
+
+            navigateTo(page) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(page + '-page').classList.add('active');
+                this.currentPage = page;
+                window.scrollTo(0, 0);
+            },
+
+            selectCountry(id, flag, name, desc) {
+                this.selectedCountry = { id, flag, name, desc };
+                this.currentPropertyTab = 'all';
+                document.getElementById('country-flag').textContent = flag;
+                document.getElementById('country-name').textContent = name;
+                this.loadCountryProperties();
+                this.navigateTo('country');
+            },
+
+            loadCountryProperties() {
+                const countryId = this.selectedCountry.id;
+                const tab = this.currentPropertyTab;
+                
+                let properties = this.allProperties[countryId]?.all || [];
+                
+                if (tab !== 'all') {
+                    properties = properties.filter(p => p.category === tab);
+                }
+                
+                const grid = document.getElementById('properties-grid');
+                if (properties.length === 0) {
+                    grid.innerHTML = '<div class="col-span-3 text-center py-12 text-gray-500">No properties available in this category</div>';
+                } else {
+                    grid.innerHTML = properties.map(p => `
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl transition" onclick="app.openPropertyModalWithData(${JSON.stringify(p).replace(/"/g, '&quot;')})">
+                            <div class="h-48 bg-blue-100 flex items-center justify-center text-6xl relative">
+                                🏢
+                                <span class="absolute top-3 right-3 text-3xl cursor-pointer" onclick="event.stopPropagation(); app.selectCountry('${countryId}', '${p.flag}', '${this.selectedCountry.name}', '${this.selectedCountry.desc}')">${p.flag}</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold mb-2">${p.name}</h3>
+                                <p class="text-sm text-gray-600 mb-2">📍 ${p.location}</p>
+                                <p class="text-2xl font-bold text-blue-600 mb-3">${p.price}</p>
+                                <div class="flex gap-3 text-sm text-gray-600">
+                                    <span>🛏️ ${p.beds}</span>
+                                    <span>🚿 ${p.baths}</span>
+                                    <span>📏 ${p.sqft}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            },
+
+            setPropertyTab(tab) {
+                this.currentPropertyTab = tab;
+                ['all', 'sale', 'resale', 'rent'].forEach(t => {
+                    const btn = document.getElementById('tab-' + t);
+                    if (t === tab) {
+                        btn.classList.add('bg-blue-600', 'text-white');
+                        btn.classList.remove('bg-white');
+                    } else {
+                        btn.classList.remove('bg-blue-600', 'text-white');
+                        btn.classList.add('bg-white');
+                    }
+                });
+                this.loadCountryProperties();
+            },
+
+            openPropertyModalWithData(property) {
+                // Increment view counter
+                const viewCounter = document.getElementById('view-counter');
+                const currentViews = parseInt(viewCounter.textContent) || Math.floor(Math.random() * 500) + 100;
+                viewCounter.textContent = currentViews + 1;
+                
+                const modal = document.getElementById('property-modal');
+                modal.querySelector('h2').textContent = property.name || 'Luxury Villa';
+                
+                // Find all elements and update them safely
+                const details = modal.querySelectorAll('.space-y-3 > div');
+                if (details[1]) {
+                    details[1].querySelector('.font-semibold').textContent = property.location || 'Palm Jumeirah';
+                }
+                if (details[2]) {
+                    details[2].querySelector('.text-2xl').textContent = property.price || 'AED 3.2M';
+                }
+                if (details[3]) {
+                    details[3].querySelector('.font-semibold').textContent = `${property.beds || 4} Beds • ${property.baths || 5} Baths • ${property.sqft || 3200} sqft`;
+                }
+                
+                modal.classList.add('active');
+            },
+
+            openPropertyModal() {
+                // Set random view counter
+                const viewCounter = document.getElementById('view-counter');
+                viewCounter.textContent = Math.floor(Math.random() * 500) + 100;
+                document.getElementById('property-modal').classList.add('active');
+            },
+
+            closePropertyModal() {
+                document.getElementById('property-modal').classList.remove('active');
+            },
+
+            viewRecentProperty(id) {
+                const recentProps = [
+                    { name: 'Luxury Villa', location: 'Dubai Marina', price: 'AED 3.2M', beds: 4, baths: 5, sqft: '3200' },
+                    { name: 'Modern Apartment', location: 'Mumbai', price: '₹1.5 Cr', beds: 3, baths: 3, sqft: '1800' },
+                    { name: 'Executive Suite', location: 'Riyadh', price: 'SAR 2.8M', beds: 2, baths: 3, sqft: '2000' },
+                    { name: 'Penthouse', location: 'Doha', price: 'QAR 4.5M', beds: 3, baths: 4, sqft: '2500' },
+                    { name: 'Townhouse', location: 'Kuwait City', price: 'KWD 180K', beds: 3, baths: 3, sqft: '2200' }
+                ];
+                this.openPropertyModalWithData(recentProps[id - 1]);
+            },
+
+            openNewReleaseModal(id) {
+                const props = [
+                    { name: 'Luxury Penthouse', location: 'Downtown Dubai', price: 'AED 5.5M', beds: 3, baths: 4, sqft: '2800' },
+                    { name: 'Smart Home Villa', location: 'Bangalore', price: '₹2.8 Cr', beds: 4, baths: 5, sqft: '3500' }
+                ];
+                this.openPropertyModalWithData(props[id - 1]);
+            },
+
+            openUnderConstructionModal(id) {
+                const props = [
+                    { name: 'Vision Tower', location: 'Riyadh', price: 'SAR 3.2M', beds: 3, baths: 3, sqft: '2400' },
+                    { name: 'Marina Heights', location: 'Dubai Marina', price: 'AED 4.8M', beds: 4, baths: 4, sqft: '3000' }
+                ];
+                this.openPropertyModalWithData(props[id - 1]);
+            },
+
+            openServiceModal(serviceType) {
+                const service = serviceDetails[serviceType];
+                document.getElementById('service-title').textContent = service.name;
+                
+                const content = `
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Full Description</h3>
+                        <p class="text-gray-600">${service.description}</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Service Model</h3>
+                        <p class="text-gray-600 mb-4">${service.model.description}</p>
+                        <div class="grid md:grid-cols-2 gap-3">
+                            ${service.model.steps.map((step, index) => `
+                                <div class="flex gap-3 bg-gray-50 p-3 rounded-lg">
+                                    <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">${index + 1}</div>
+                                    <div class="flex-1">
+                                        <p class="font-semibold text-gray-800">${step.name}</p>
+                                        <p class="text-sm text-gray-600">${step.desc}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Process Timeline</h3>
+                        <div class="space-y-3">
+                            ${service.timeline.map((item, index) => `
+                                <div class="flex gap-3">
+                                    <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">${index + 1}</div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start">
+                                            <p class="font-semibold text-gray-800">${item.step}</p>
+                                            <span class="text-sm text-blue-600 font-medium">${item.duration}</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600">${item.desc}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Charges</h3>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            ${service.charges.map(item => `
+                                <div class="flex justify-between py-2 border-b border-gray-200 last:border-0">
+                                    <span class="text-gray-700">${item.item}</span>
+                                    <span class="font-semibold text-gray-900">${item.price}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('service-content').innerHTML = content;
+                document.getElementById('service-modal').classList.add('active');
+            },
+
+            closeServiceModal() {
+                document.getElementById('service-modal').classList.remove('active');
+            },
+
+            showConsultationForm() {
+                document.getElementById('service-modal').classList.remove('active');
+                document.getElementById('consultation-modal').classList.add('active');
+            },
+
+            closeConsultationForm() {
+                document.getElementById('consultation-modal').classList.remove('active');
+            },
+
+            searchProperties() {
+                // Show loading state
+                this.showLoading();
+                
+                // Simulate API delay
+                setTimeout(() => {
+                    const country = document.getElementById('search-country').value;
+                    const type = document.getElementById('search-type').value;
+                    const category = document.getElementById('search-category').value;
+                    const location = document.getElementById('search-location').value;
+                    const bedrooms = document.getElementById('search-bedrooms').value;
+                    const minPrice = document.getElementById('search-min-price').value;
+                    const maxPrice = document.getElementById('search-max-price').value;
+
+                    // Sample properties data
+                    const allProperties = [
+                        {
+                            id: 1,
+                            name: 'Luxury Villa',
+                            type: 'villa',
+                            country: 'dubai',
+                            category: 'sale',
+                            location: 'Palm Jumeirah',
+                            bedrooms: 4,
+                            price: 3200000,
+                            currency: 'AED',
+                            image: '🏢'
+                        },
+                        {
+                            id: 2,
+                            name: 'Modern Apartment',
+                            type: 'apartment',
+                            country: 'dubai',
+                            category: 'rent',
+                            location: 'Dubai Marina',
+                            bedrooms: 2,
+                            price: 120000,
+                            currency: 'AED',
+                            image: '🏢'
+                        },
+                        {
+                            id: 3,
+                            name: 'Spacious Townhouse',
+                            type: 'townhouse',
+                            country: 'uae',
+                            category: 'sale',
+                            location: 'Arabian Ranches',
+                            bedrooms: 3,
+                            price: 2500000,
+                            currency: 'AED',
+                            image: '🏢'
+                        }
+                    ];
+
+                    // Filter properties
+                    let filtered = allProperties.filter(prop => {
+                        if (country && prop.country !== country) return false;
+                        if (type && prop.type !== type) return false;
+                        if (category && prop.category !== category) return false;
+                        if (location && !prop.location.toLowerCase().includes(location.toLowerCase())) return false;
+                        if (bedrooms && prop.bedrooms !== parseInt(bedrooms)) return false;
+                        if (minPrice && prop.price < parseInt(minPrice)) return false;
+                        if (maxPrice && prop.price > parseInt(maxPrice)) return false;
+                        return true;
+                    });
+
+                    // Display results
+                    const resultsDiv = document.getElementById('search-results');
+                    if (filtered.length === 0) {
+                        resultsDiv.innerHTML = `
+                            <div class="text-center py-12">
+                                <svg class="w-24 h-24 mx-auto mb-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <h3 class="text-2xl font-bold mb-2">No Properties Found</h3>
+                                <p class="text-gray-600">Try adjusting your search filters</p>
+                            </div>
+                        `;
+                    } else {
+                        resultsDiv.innerHTML = `
+                            <h3 class="text-xl font-bold mb-4">${filtered.length} Properties Found</h3>
+                            <div class="grid md:grid-cols-3 gap-6">
+                                ${filtered.map(prop => `
+                                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer" onclick="app.openPropertyModal()">
+                                        <div class="h-48 bg-blue-100 flex items-center justify-center text-6xl">${prop.image}</div>
+                                        <div class="p-4">
+                                            <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded">🔥 Hot Deal</span>
+                                            <h3 class="font-bold mb-2 mt-2">${prop.name}</h3>
+                                            <p class="text-sm text-gray-600 mb-2">📍 ${prop.location}</p>
+                                            <p class="text-2xl font-bold text-blue-600 mb-3">${prop.currency} ${prop.price.toLocaleString()}</p>
+                                            <div class="flex gap-3 text-sm text-gray-600">
+                                                <span>🛏️ ${prop.bedrooms}</span>
+                                                <span class="capitalize">${prop.category}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                    
+                    this.hideLoading();
+                }, 1000);
+            },
+
+            showLoading() {
+                const overlay = document.getElementById('loading-overlay');
+                overlay.style.display = 'flex';
+            },
+
+            hideLoading() {
+                const overlay = document.getElementById('loading-overlay');
+                overlay.style.display = 'none';
+            },
+
+            shareProperty(platform) {
+                const propertyName = document.getElementById('property-modal').querySelector('h2').textContent;
+                const url = window.location.href;
+                const text = `Check out this property: ${propertyName}`;
+                
+                switch(platform) {
+                    case 'whatsapp':
+                        window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
+                        break;
+                    case 'facebook':
+                        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+                        break;
+                    case 'twitter':
+                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+                        break;
+                }
+            },
+
+            toggleMenu() {
+                const menuIcon = document.getElementById('menu-icon');
+                const closeIcon = document.getElementById('close-icon');
+                menuIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            }
+        };
+    </script>
+
+<!-- ORBIT FORMS + LEAD CAPTURE (TEST MODE, SINGLE FILE) -->
+<script>
+function saveLead(key,data){
+  let arr=JSON.parse(localStorage.getItem(key))||[];
+  arr.push({...data,ts:new Date().toISOString()});
+  localStorage.setItem(key,JSON.stringify(arr));
+}
+
+/* CONTACT FORM HANDLER */
+function orbitSubmitContact(formId){
+  const f=document.getElementById(formId);
+  const inputs=f.querySelectorAll("input,textarea,select");
+  let d={};
+  let valid=true;
+  inputs.forEach(i=>{
+    if(i.required && !i.value) valid=false;
+    d[i.name||i.placeholder||i.id]=i.value;
+  });
+  if(!valid){alert("Please fill all required fields");return;}
+  saveLead("orbit_contact_leads",d);
+  alert("Thank you. Your message is saved.");
+  f.reset();
+}
+
+/* CONSULTATION HANDLER */
+function orbitSubmitConsult(formId){
+  const f=document.getElementById(formId);
+  const inputs=f.querySelectorAll("input,textarea,select");
+  let d={};
+  inputs.forEach(i=>d[i.name||i.id]=i.value);
+  saveLead("orbit_consultation_leads",d);
+  if(d.date){
+    let g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=Orbit+Consultation&dates=${d.date.replaceAll('-','')}T100000Z/${d.date.replaceAll('-','')}T103000Z`;
+    window.open(g,'_blank');
+  }
+  alert("Consultation saved");
+  f.reset();
+}
+</script>
+
+
+
+
+  <button onclick="calculateMortgage(this)" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded">
+    Calculate Monthly EMI
+  </button>
+
+  <div class="mt-3 text-sm font-medium mc-result"></div>
+</div>
+
+
+<script>
+function calculateMortgage(btn){
+  const box = btn.closest('.orbit-mortgage-calculator');
+  const price = parseFloat(box.querySelector('.mc-price').value || 0);
+  const downPct = parseFloat(box.querySelector('.mc-down').value || 0);
+  const years = parseFloat(box.querySelector('.mc-years').value || 0);
+  const rate = parseFloat(box.querySelector('.mc-rate').value || 0);
+
+  if(!price || !years){
+    alert('Please enter property price and tenure');
+    return;
+  }
+
+  const downPayment = price * (downPct / 100);
+  const loan = price - downPayment;
+  const monthlyRate = (rate / 100) / 12;
+  const months = years * 12;
+
+  const emi = (loan * monthlyRate * Math.pow(1+monthlyRate, months)) /
+              (Math.pow(1+monthlyRate, months) - 1);
+
+  box.querySelector('.mc-result').innerHTML =
+    `Loan Amount: <strong>${loan.toLocaleString()}</strong><br>
+     Estimated Monthly EMI: <strong>${emi.toFixed(2)}</strong>`;
+}
+</script>
+
+
+
+
+
+
+
+
+
+<!-- PHASE 1: WhatsApp Floating Button -->
+<a href="https://wa.me/919590007244" target="_blank"
+   style="position:fixed;bottom:20px;right:20px;z-index:9999;
+          background:#25D366;color:#fff;border-radius:50%;
+          width:56px;height:56px;display:flex;align-items:center;
+          justify-content:center;font-size:28px;text-decoration:none;
+          box-shadow:0 4px 10px rgba(0,0,0,.3);">
+  🟢
+</a>
+
+
+<hr style='margin:80px 0;border-color:#1f2937;'>
+
+<!-- ORBIT FOOTER – REDESIGNED MVP -->
+<footer style="background:#0f172a;color:#e5e7eb;padding:60px 20px;">
+  <div style="max-width:1200px;margin:0 auto;
+              display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+              gap:32px;">
+
+    <!-- Brand -->
+    <div>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;color:#ffffff;">
+        Orbit Reality
+      </h3>
+      <p style="font-size:14px;line-height:1.7;color:#cbd5f5;">
+        Everything Around Home & Life.<br>
+        A unified real estate & property lifecycle platform.
+      </p>
+      <p style="margin-top:10px;font-size:13px;color:#94a3b8;">
+        India • UAE • GCC
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 style="font-weight:700;margin-bottom:12px;color:#ffffff;">Quick Links</h4>
+      <ul style="list-style:none;padding:0;line-height:2;">
+        <li><a href="#" style="color:#cbd5f5;text-decoration:none;">Buy</a></li>
+        <li><a href="#" style="color:#cbd5f5;text-decoration:none;">Rent</a></li>
+        <li><a href="#" style="color:#cbd5f5;text-decoration:none;">Invest</a></li>
+        <li><a href="#blog-page" style="color:#cbd5f5;text-decoration:none;">Blog & News</a></li>
+        <li><a href="#contact" style="color:#cbd5f5;text-decoration:none;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div>
+      <h4 style="font-weight:700;margin-bottom:12px;color:#ffffff;">Services</h4>
+      <ul style="list-style:none;padding:0;line-height:2;">
+        <li>Real Estate Advisory</li>
+        <li>Property Management</li>
+        <li>Rental Management</li>
+        <li>Investment Advisory</li>
+        <li>Facility & Maintenance</li>
+      </ul>
+    </div>
+
+    <!-- Trust & CTA -->
+    <div>
+      <h4 style="font-weight:700;margin-bottom:12px;color:#ffffff;">Get in Touch</h4>
+      <p style="font-size:14px;color:#cbd5f5;">
+        Trusted by homeowners, NRIs & global investors.
+      </p>
+
+      <a href="https://wa.me/919590007244" target="_blank"
+         style="display:inline-block;margin-top:14px;
+                padding:12px 18px;background:#25D366;color:#ffffff;
+                border-radius:8px;font-weight:600;text-decoration:none;">
+        WhatsApp Us
+      </a>
+
+      <p style="margin-top:14px;font-size:12px;color:#94a3b8;">
+        Demo version • Data shown is illustrative
+      </p>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid #1e293b;margin-top:40px;padding-top:20px;
+              text-align:center;font-size:13px;color:#94a3b8;">
+    © 2025 Orbit Reality. All rights reserved.
+  </div>
+</footer>
+
+
+<!-- PHASE 3: BLOG / NEWS PAGE -->
+<section id="blog-page" class="page" style="padding:60px;background:#ffffff;">
+  <h1 style="font-size:32px;font-weight:800;margin-bottom:12px;">Blog & News</h1>
+  <p style="color:#555;margin-bottom:32px;">
+    Market insights, investment tips, and country-specific real estate guides.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+    <article style="border:1px solid #e5e7eb;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,0.06);">
+      <h3 style="font-size:18px;font-weight:700;">2024 Real Estate Market Outlook – India</h3>
+      <p style="font-size:14px;color:#666;margin:10px 0;">
+        Key trends shaping residential and commercial real estate in India.
+      </p>
+      <span style="font-size:12px;color:#999;">Category: Market Insights</span><br><a href=\"#blog-detail\" onclick=\"showPage('blog-detail')\" style=\"display:inline-block;margin-top:10px;color:#2563eb;font-weight:600;\">Read More →</a>
+    </article>
+
+    <article style="border:1px solid #e5e7eb;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,0.06);">
+      <h3 style="font-size:18px;font-weight:700;">Top Investment Tips for NRIs in GCC</h3>
+      <p style="font-size:14px;color:#666;margin:10px 0;">
+        How NRIs can safely invest in Indian and Gulf real estate.
+      </p>
+      <span style="font-size:12px;color:#999;">Category: Investment Tips</span><br><a href=\"#blog-detail\" onclick=\"showPage('blog-detail')\" style=\"display:inline-block;margin-top:10px;color:#2563eb;font-weight:600;\">Read More →</a>
+    </article>
+
+    <article style="border:1px solid #e5e7eb;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,0.06);">
+      <h3 style="font-size:18px;font-weight:700;">Dubai Property Buying Guide</h3>
+      <p style="font-size:14px;color:#666;margin:10px 0;">
+        Step-by-step guide to buying property in Dubai as a foreign investor.
+      </p>
+      <span style="font-size:12px;color:#999;">Category: Country Guides</span><br><a href=\"#blog-detail\" onclick=\"showPage('blog-detail')\" style=\"display:inline-block;margin-top:10px;color:#2563eb;font-weight:600;\">Read More →</a>
+    </article>
+
+    <article style="border:1px solid #e5e7eb;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,0.06);">
+      <h3 style="font-size:18px;font-weight:700;">Bahrain vs Qatar – Where Should You Invest?</h3>
+      <p style="font-size:14px;color:#666;margin:10px 0;">
+        Comparative analysis of emerging Gulf real estate markets.
+      </p>
+      <span style="font-size:12px;color:#999;">Category: Market Comparison</span><br><a href=\"#blog-detail\" onclick=\"showPage('blog-detail')\" style=\"display:inline-block;margin-top:10px;color:#2563eb;font-weight:600;\">Read More →</a>
+    </article>
+  </div>
+</section>
+
+
+<!-- PHASE 4: PROPERTY ALERTS & AUTOMATION (DUMMY) -->
+<section id="property-alerts" style="padding:60px;background:#f8fafc;">
+  <h2 style="font-size:28px;font-weight:800;margin-bottom:12px;text-align:center;">
+    Property Alerts & Notifications
+  </h2>
+  <p style="text-align:center;color:#555;margin-bottom:32px;">
+    Get notified about new listings, price drops, and saved searches (demo mode).
+  </p>
+
+  <div style="max-width:700px;margin:0 auto;display:grid;gap:16px;">
+    <input type="email" placeholder="Enter your email"
+           style="padding:14px;border:1px solid #d1d5db;border-radius:10px;">
+    <label><input type="checkbox"> New property listings</label>
+    <label><input type="checkbox"> Price drop alerts</label>
+    <label><input type="checkbox"> Saved search notifications</label>
+    <button onclick="alert('Alerts saved (demo)')"
+            style="margin-top:12px;padding:14px;background:#2563eb;color:#fff;
+                   border-radius:10px;font-weight:600;">
+      Activate Alerts
+    </button>
+  </div>
+</section>
+
+<!-- BLOG DETAIL PAGE -->
+<section id="blog-detail" class="page" style="padding:60px;background:#ffffff;">
+  <button onclick="showPage('blog-page')" style="margin-bottom:20px;color:#2563eb;">
+    ← Back to Blog
+  </button>
+
+  <h1 style="font-size:34px;font-weight:800;margin-bottom:12px;">
+    2024 Real Estate Market Outlook – India
+  </h1>
+  <p style="color:#777;margin-bottom:24px;">
+    Category: Market Insights • Updated: Jan 2024
+  </p>
+
+  <p style="font-size:16px;line-height:1.7;color:#333;">
+    The Indian real estate market in 2024 is expected to see steady growth driven by
+    urbanization, infrastructure expansion, and increasing NRI investments.
+    Residential demand remains strong in tier-1 and tier-2 cities.
+  </p>
+
+  <p style="font-size:16px;line-height:1.7;color:#333;margin-top:16px;">
+    Investors should focus on locations with upcoming metro connectivity, strong rental
+    demand, and government-backed infrastructure projects.
+  </p>
+
+  <div style="margin-top:32px;padding:20px;border:1px solid #e5e7eb;border-radius:14px;">
+    <h3 style="font-size:20px;font-weight:700;margin-bottom:12px;">
+      Want expert guidance?
+    </h3>
+    <button onclick="document.getElementById('consultation-form')?.scrollIntoView({behavior:'smooth'})"
+            style="padding:12px 20px;background:#16a34a;color:#fff;border-radius:10px;font-weight:600;">
+      Book Free Consultation
+    </button>
+  </div>
+</section>
+
+</body>
+</html>
